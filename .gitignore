@@ -1,0 +1,7 @@
+# 参考 PDF（他の研究室の著作物・259 MB）は入れない
+reference/
+# 下見の HTML は手元の絶対パスを含む
+out/book.html
+.DS_Store
+__pycache__/
+.pytest_cache/
