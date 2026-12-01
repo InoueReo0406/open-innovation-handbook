@@ -34,10 +34,16 @@ Result in one line.
 
 - **語**　説明（35 字まで）
 
-**記録 / Records**
+**メンバー / Members**
 
-9. 作業ログ YYYY-MM-DD「題」
+井上玲於（富士通）、石川路元（大学生）、稲垣漢人（大学生）、林栄介（大学生）、三好俊尭（大学生）、田中裕士（富士通）、辻陽行（株式会社BrainPad AAA）、青山駿一（株式会社BrainPad）、渡邊蒼大（経営者）、矢田裕紀（株式会社LinkedVerse代表）、ほか
+
+**参考 / References**
+
+1. [最終発表スライド「フィジカルAI ヒューマノイドによる警備」](https://docs.google.com/presentation/d/1zqksltU7A7abmVfExKAgaEh0-b2X_EuAFpzoFi-O8QY/edit?usp=sharing)
+2. [GitHub airlayout/G1_Hackason（main ブランチ）](https://github.com/airlayout/G1_Hackason/tree/main)
 
 <!-- 出典（印刷しない）
 - 本文と数字の札の数字 ← 材料のどこで確かめたか
+- 記録 ← 元にした作業ログ・計画書の題
 -->

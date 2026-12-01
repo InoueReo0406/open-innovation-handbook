@@ -48,7 +48,9 @@ def test_parse_reads_every_field_of_the_sample():
     assert t["英文"]["結果"].startswith("The real G1")
     assert [f["値"] for f in t["数字"]] == ["6 か所", "92.4%"]
     assert [w["語"] for w in t["ことば"]] == ["距離センサー", "3D の地図"]
-    assert t["_記録の番号"] == [1, 2, 3, 4]
+    assert t["_参考の番号"] == [1, 2]
+    assert t["参考"][1].startswith("[GitHub airlayout/G1_Hackason")
+    assert t["メンバー"].startswith("井上玲於（富士通）") and t["メンバー"].endswith("ほか")
     assert t["QR"] == {"札": "動画", "行き先": None}
     assert any(s["数字"] == "92.4%" for s in t["出典"])
 
@@ -71,10 +73,23 @@ def test_whole_book_has_no_errors():
     assert [f for f in check_book(BOOK) if f.level == "✗"] == []
 
 
-def test_record_numbers_must_continue_across_themes(tmp_path):
-    text = CHAPTER.read_text(encoding="utf-8").replace("5. 作業ログ 2026-10-06", "1. 作業ログ 2026-10-06")
-    (tmp_path / "01.md").write_text(text, encoding="utf-8")
-    assert any("記録の番号" in f.message for f in check_book(tmp_path))
+def test_reference_numbers_start_at_one_in_each_theme():
+    theme = sample()
+    theme["_参考の番号"] = [5, 6]
+    assert any("参考の番号" in e for e in errors_of(theme))
+
+
+def test_missing_members_is_an_error():
+    theme = sample()
+    del theme["メンバー"]
+    assert any("メンバー がありません" in e for e in errors_of(theme))
+
+
+def test_reference_length_counts_link_text_only():
+    theme = sample()
+    theme["参考"] = ["[短い題](https://example.com/" + "x" * 200 + ")"]
+    theme["_参考の番号"] = [1]
+    assert errors_of(theme) == ()
 
 
 def test_slug_matches_markdown_heading_ids():
@@ -168,4 +183,5 @@ def test_pdf_render_has_one_page_per_part_and_theme():
     page, expected = render_book(BOOK)
     assert expected == 4  # 表紙・章の頭・テーマ 2 件
     assert page.count('<section class="theme">') == 2
-    assert '<ol start="5">' in page
+    assert page.count("メンバー / Members") == 2
+    assert 'href="https://github.com/airlayout/G1_Hackason/tree/main"' in page

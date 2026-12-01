@@ -22,7 +22,8 @@ TERM = re.compile(r"^- \*\*(.+?)\*\*[\s　]+(.+)$")
 RECORD = re.compile(r"^(\d+)\.\s+(.+)$")
 SOURCE_ITEM = re.compile(r"^- (.+?)\s*←\s*(.+)$")
 TERMS_LABEL = "**ことば / Terms**"
-RECORDS_LABEL = "**記録 / Records**"
+RECORDS_LABEL = "**参考 / References**"
+MEMBERS_LABEL = "**メンバー / Members**"
 
 
 @dataclass(frozen=True)
@@ -112,15 +113,18 @@ def parse_theme(block: ThemeBlock) -> dict:
             theme["QR"] = _qr(first)
         elif first.startswith("|"):
             theme["数字"] = _table(lines)
-        elif first in (TERMS_LABEL, RECORDS_LABEL):
+        elif first in (TERMS_LABEL, RECORDS_LABEL, MEMBERS_LABEL):
             label = first
+        elif label == MEMBERS_LABEL:
+            theme["メンバー"] = "".join(lines)
+            label = None
         elif label == TERMS_LABEL and TERM.match(first):
             theme["ことば"] = [{"語": m.group(1), "説明": m.group(2)} for m in map(TERM.match, lines) if m]
             label = None
         elif label == RECORDS_LABEL and RECORD.match(first):
             matches = [m for m in map(RECORD.match, lines) if m]
-            theme["記録"] = [m.group(2) for m in matches]
-            theme["_記録の番号"] = [int(m.group(1)) for m in matches]
+            theme["参考"] = [m.group(2) for m in matches]
+            theme["_参考の番号"] = [int(m.group(1)) for m in matches]
             label = None
         elif _is_text(lines):
             texts.append(lines)

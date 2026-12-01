@@ -1,5 +1,5 @@
 /* 下見用 PDF の見た目（to_pdf.py が使う）。判型は参考と同じ 162×210 mm。
-   テーマページは参考の NaviCam に近い形：上に題・副題・主図、下は左に和文と英文、右に副図・数字・ことば、最後に記録。 */
+   テーマページは参考の NaviCam に近い形：上に題・副題・主図、下は左に和文と英文、右に副図・数字・ことば、最後にメンバーと参考。 */
 
 @page {
   size: 162mm 210mm;
@@ -219,7 +219,8 @@ section:first-child {
 
 .theme .records {
   display: grid;
-  grid-template-columns: 18mm 1fr;
+  grid-template-columns: 24mm 1fr;
+  row-gap: 0.8mm;
   margin-top: 3mm;
   padding-top: 1mm;
   border-top: 0.25mm solid var(--ink);
@@ -246,4 +247,8 @@ section:first-child {
   min-height: 0;
   object-fit: cover;
   object-position: center 30%;
+}
+
+.theme .records a {
+  color: var(--ink);
 }

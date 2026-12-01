@@ -29,13 +29,14 @@ LIMITS = {
     "ことば.語": 12,
     "ことば.説明": 35,
     "ことば.個数": 2,
-    "記録.各行": 55,
-    "記録.個数": 4,
+    "参考.各行": 55,
+    "参考.個数": 4,
+    "メンバー.字": 160,
     "文の長さ": 60,
 }
 
 REQUIRED = (
-    ("id", "名前", "副題", "月", "主図.画像", "記録")
+    ("id", "名前", "副題", "月", "主図.画像", "メンバー", "参考")
     + tuple(f"本文.{k}" for k in BODY_KEYS)
     + tuple(f"英文.{k}" for k in BODY_KEYS)
 )
@@ -43,6 +44,7 @@ REQUIRED = (
 POLITE_ENDINGS = ("です", "ます", "でした", "ました", "ません", "でしょう", "ましょう")
 MONTH_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 ID_RE = re.compile(r"^t\d{3}$")
+LINK_TEXT = re.compile(r"\[(.+?)\]\((.+?)\)")
 JAPANESE = re.compile(r"[぀-ヿ㐀-鿿]")
 
 
@@ -148,12 +150,16 @@ def _check_list(items: Any, label: str, limit_key: str, fields: Iterable[tuple[s
 
 
 def _check_records(theme: dict) -> list[str]:
-    records = theme.get("記録") or []
+    records = theme.get("参考") or []
     errors: list[str] = []
-    if len(records) > LIMITS["記録.個数"]:
-        errors.append(f"記録 が {len(records)} 個（{LIMITS['記録.個数']} 個まで）")
+    if len(records) > LIMITS["参考.個数"]:
+        errors.append(f"参考 が {len(records)} 個（{LIMITS['参考.個数']} 個まで）")
     for i, line in enumerate(records, 1):
-        errors += _over(f"記録[{i}]", line, LIMITS["記録.各行"])
+        errors += _over(f"参考[{i}]", LINK_TEXT.sub(r"\1", line), LIMITS["参考.各行"])  # 字数は見える文字だけ
+    errors += _over("メンバー", theme.get("メンバー") or "", LIMITS["メンバー.字"])
+    numbers = theme.get("_参考の番号")
+    if numbers is not None and numbers != list(range(1, len(numbers) + 1)):
+        errors.append(f"参考の番号はテーマごとに 1 から（今 {numbers}）")
     return errors
 
 

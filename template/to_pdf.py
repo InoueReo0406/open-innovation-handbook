@@ -58,6 +58,14 @@ def render_figure(fig: dict | None, cls: str) -> str:
     return f'<figure class="{cls}{two}">{imgs}</figure><p class="cap">{alt}</p>'
 
 
+def render_link(text: str) -> str:
+    """「[見える文字](URL)」をリンクに、それ以外はそのまま文字に。"""
+    match = re.fullmatch(r"\[(.+?)\]\((.+?)\)", text.strip())
+    if not match:
+        return esc(text)
+    return f'<a href="{esc(match.group(2))}">{esc(match.group(1))}</a>'
+
+
 def render_video(qr: dict | None) -> str:
     qr = qr or {}
     if qr.get("行き先"):
@@ -77,14 +85,14 @@ def render_side(theme: dict) -> str:
 def render_theme(theme: dict) -> str:
     ja = "".join(theme["本文"].get(k, "") for k in BODY_KEYS)
     en = " ".join(theme["英文"].get(k, "") for k in BODY_KEYS)
-    numbers = theme.get("_記録の番号") or [1]
-    records = "".join(f"<li>{esc(r)}</li>" for r in theme.get("記録") or [])
+    refs = "".join(f"<li>{render_link(r)}</li>" for r in theme.get("参考") or [])
     return (
         f'<section class="theme"><h2>{esc(theme["名前"])}</h2><p class="subtitle">{esc(theme["副題"])}</p>'
         f'{render_figure(theme.get("主図"), "hero")}{render_video(theme.get("QR"))}'
         f'<div class="cols"><div class="left"><p class="ja">{with_dropcap(ja)}</p>'
         f'<p class="en" lang="en">{with_dropcap(en)}</p></div>{render_side(theme)}</div>'
-        f'<div class="records"><h3>記録 / Records</h3><ol start="{numbers[0]}">{records}</ol></div></section>'
+        f'<div class="records"><h3>メンバー / Members</h3><p>{esc(theme.get("メンバー") or "")}</p>'
+        f"<h3>参考 / References</h3><ol>{refs}</ol></div></section>"
     )
 
 
