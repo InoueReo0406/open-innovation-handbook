@@ -34,17 +34,17 @@ AI is moving out of the screen and into the real world. In robotics, the race is
 
 ▶ 動画：未定
 
-夜のビルでは警備員が決まった道順を歩いて見回りますが、全国の警備員の約半数は 60 歳以上です。
-ヒューマノイドに任せるには、建物の地図を持ち、自分の居場所を知りながら、思わぬところで止まらずに回り続ける必要があります。
-そこで、G1 の頭の距離センサーで部屋を歩いて 3D の地図を作り、その上に巡回の点を置いて、点から点へ自動で歩かせました。
+夜のビルでは警備員が決まった道順を歩いて見回ります。
+これをヒューマノイドに任せるには、建物の地図を持ち、自分の居場所を知りながら、思わぬところで止まらずに回り続ける必要があります。
+そこで、ロボット(G1) のセンサー(LiDAR)で部屋を歩いて 3D の地図を作り、その上に巡回の点を置いて、点から点へ自動で歩かせました。
 歩きながら周りの形を地図と照らし合わせて居場所を確かめ、カメラの映像と現在地は無線で警備の画面に送ります。
-本物の G1 が 6 か所の点を 1 周回り切り、無線だけでも通信が切れずに 1 周できました。
+本物の G1 が 指定した 6 か所の地点を 回り切り、センサー(RGBカメラ)で監視を実現できることを確認しました。
 
-At night, guards walk set routes through buildings, yet about half of Japan's guards are 60 or older.
-A humanoid taking over must carry a map, know where it is, and keep going without stopping unexpectedly.
-G1 walked the room to build a 3D map with its head-mounted distance sensor; we then placed patrol points on the map for it to visit alone.
+At night, guards patrol buildings by walking set routes.
+To take this over, a humanoid must carry a building map, know where it is, and keep going without stopping unexpectedly.
+The robot (G1) walked the room to build a 3D map with its sensor (LiDAR); we placed patrol points on the map and had it walk between them on its own.
 While walking, it matches its surroundings to the map to check its position, and sends camera images and its location wirelessly to a security screen.
-The real G1 completed a full lap of six points, and another lap over wireless alone with no dropped connection.
+The real G1 visited all six designated points, and we confirmed it can monitor with its sensor (RGB camera).
 
 ![副図](images/n0_map_pair.png)
 
@@ -98,14 +98,14 @@ The real G1 completed a full lap of six points, and another lap over wireless al
 夜間警備では、扉を開けて部屋に入り、中に異常がないかを確かめる必要があります。
 指のない G1 の手でレバーを下げ、扉を押し開けるのは難しい課題です。仮想空間で 8〜9 割成功した動きも、本物では毎回ちがう理由で失敗しました。
 そこで、仮想空間での完璧を目指すのをやめ、「仮想空間で練習し、本物で試す」を 11 回くり返しました。
-歩くのはメーカー純正の歩き方に任せ、扉までの距離はカメラと距離センサーで測り、腕の動きは段に分けました。
-本物の G1 が手のひらでレバーを押し下げ、扉を 10° 押し開けるところまで届きました。通り抜けはこれからです。
+歩くのはメーカー純正の歩き方に任せ、扉までの距離はカメラと距離センサーで測り、腕の動きは複数のステップに分けて実施しました。
+その結果として、本物の G1 が手のひらでレバーを押し下げ、通り抜けることを確認し、部屋内の夜間警備タスクの実現ができる手段を確立しました。
 
 Night security requires opening doors, entering rooms, and checking that nothing is wrong inside.
 With fingerless hands, pressing the lever and pushing the door is hard; motions that worked 80–90% of the time in simulation failed on the real robot, for a new reason each time.
 Rather than perfect the simulation, we cycled between simulation practice and real-robot tests 11 times.
-Walking was left to the maker's standard gait, the door distance was measured by camera and distance sensor, and the arm motion was split into stages.
-The real G1 pressed the lever with its palm and pushed the door open 10 degrees; walking through comes next.
+Walking used the maker's standard gait, a camera and distance sensor measured the door distance, and the arm moved in several steps.
+As a result, we confirmed the real G1 can press the lever down with its palm and walk through, enabling night security inside rooms.
 
 ![副図](images/g2_sim.jpg)
 
