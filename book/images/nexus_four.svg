@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138mm" height="34mm" viewBox="0 0 138 34">
+<!-- Physical AI Nexus Japan のサイト（https://painexusjapan.com/）の図を、本の見た目で描き直したもの -->
+<style>.en{font:700 2.0px 'Avenir Next', 'Hiragino Sans', sans-serif;letter-spacing:.3px;fill:#e4007f}.role{font:700 2.7px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;fill:#1a1a1a}.who{font:400 2.1px 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', sans-serif;fill:#555555}.hub-s{font:700 1.6px 'Avenir Next', 'Hiragino Sans', sans-serif;letter-spacing:.3px;fill:#bbbbbb}.hub-b{font:800 4.2px 'Avenir Next', 'Hiragino Sans', sans-serif;fill:#ffffff}</style>
+<rect x="0.0" y="0.0" width="68.7" height="16.7" fill="#f3f3f3"/><text x="3.0" y="4.6" text-anchor="start" class="en">TECHNOLOGY</text><text x="3.0" y="9.4" text-anchor="start" class="role">AI・ロボティクスをつくる</text><text x="3.0" y="13.2" text-anchor="start" class="who">スタートアップ・開発者</text>
+<rect x="69.3" y="0.0" width="68.7" height="16.7" fill="#f3f3f3"/><text x="135.0" y="4.6" text-anchor="end" class="en">FIELD</text><text x="135.0" y="9.4" text-anchor="end" class="role">解くべき課題と実証の現場を持つ</text><text x="135.0" y="13.2" text-anchor="end" class="who">事業会社</text>
+<rect x="0.0" y="17.3" width="68.7" height="16.7" fill="#f3f3f3"/><text x="3.0" y="21.9" text-anchor="start" class="en">CAPITAL</text><text x="3.0" y="26.7" text-anchor="start" class="role">挑戦と成長を支える</text><text x="3.0" y="30.5" text-anchor="start" class="who">投資家・支援者</text>
+<rect x="69.3" y="17.3" width="68.7" height="16.7" fill="#f3f3f3"/><text x="135.0" y="21.9" text-anchor="end" class="en">COMPUTE / PLATFORM</text><text x="135.0" y="26.7" text-anchor="end" class="role">学習・シミュレーション・実装を支える</text><text x="135.0" y="30.5" text-anchor="end" class="who">基盤を担う企業</text>
+<circle cx="69.0" cy="17.0" r="10.5" fill="#1a1a1a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="69.0" y="13.4" text-anchor="middle" class="hub-s">PHYSICAL AI</text>
+<text x="69.0" y="18.5" text-anchor="middle" class="hub-b">NEXUS</text>
+<text x="69.0" y="22.0" text-anchor="middle" class="hub-s">JAPAN</text>
+</svg>

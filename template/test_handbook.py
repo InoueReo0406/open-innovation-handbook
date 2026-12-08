@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from check import check_book, slug
-from parse_md import ThemeBlock, parse_theme, split_themes
+from parse_md import Members, ThemeBlock, parse_theme, split_members, split_themes
 from schema import BODY_KEYS, count_chars, count_words, validate
 
 HANDBOOK = Path(__file__).resolve().parent.parent
@@ -59,6 +59,32 @@ def test_video_link_is_read_as_url():
     text = "<!-- テーマ t009 2026-11 -->\n## X\n\n▶ [動画](https://example.com/v)\n"
     theme = parse_theme(split_themes(text)[0])
     assert theme["QR"] == {"札": "動画", "行き先": "https://example.com/v"}
+
+
+def test_members_number_affiliations_in_order_of_first_appearance():
+    members = split_members("井上玲於（富士通）、石川路元（大学生）、田中裕士（富士通）、ほか")
+    assert members == Members(
+        names=(("井上玲於", 1), ("石川路元", 2), ("田中裕士", 1)),
+        affiliations=("富士通", "大学生"),
+        rest="ほか",
+    )
+
+
+def test_members_keep_comma_inside_affiliation_and_total_after_hoka():
+    members = split_members("山田太郎（A 社、代表）、鈴木花子、ほか（計 18 名）")
+    assert members.names == (("山田太郎", 1), ("鈴木花子", None))
+    assert members.affiliations == ("A 社、代表",)
+    assert members.rest == "ほか（計 18 名）"
+
+
+def test_members_of_the_book_have_ten_names_and_six_affiliations():
+    members = split_members(sample()["メンバー"])
+    assert len(members.names) == 10
+    assert members.affiliations == (
+        "富士通", "大学生", "株式会社BrainPad AAA", "株式会社BrainPad", "経営者", "株式会社LinkedVerse代表",
+    )
+    assert members.names[5] == ("田中裕士", 1)
+    assert members.rest == "ほか"
 
 
 def test_split_themes_reports_start_line():
@@ -184,4 +210,7 @@ def test_pdf_render_has_one_page_per_part_and_theme():
     assert expected == 4  # 表紙・章の頭・テーマ 2 件
     assert page.count('<section class="theme">') == 2
     assert page.count("メンバー / Members") == 2
+    assert page.count('<p class="affils">') == 2  # 所属は上付きの番号つきで 1 行にまとめる
+    assert "井上玲於<sup>1</sup>" in page and "<sup>6</sup>株式会社LinkedVerse代表" in page
+    assert "井上玲於（富士通）" not in page
     assert 'href="https://github.com/airlayout/G1_Hackason/tree/main"' in page

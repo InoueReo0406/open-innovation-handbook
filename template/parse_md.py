@@ -24,6 +24,50 @@ SOURCE_ITEM = re.compile(r"^- (.+?)\s*←\s*(.+)$")
 TERMS_LABEL = "**ことば / Terms**"
 RECORDS_LABEL = "**参考 / References**"
 MEMBERS_LABEL = "**メンバー / Members**"
+MEMBER = re.compile(r"^(?P<name>[^（]+?)\s*（(?P<aff>.+)）$")
+MEMBERS_REST = "ほか"
+
+
+@dataclass(frozen=True)
+class Members:
+    """メンバーの欄を論文の形に組むための中身。"""
+
+    names: tuple[tuple[str, int | None], ...]  # （名前, 所属の番号）。所属の無い人は None
+    affiliations: tuple[str, ...]  # 番号 1 から順に。出てきた順に番号を振る
+    rest: str  # 終わりの「ほか」（「ほか（計 18 名）」のような書き足しも含む）
+
+
+def _split_outside_brackets(text: str, sep: str = "、") -> list[str]:
+    """かっこの外の区切りだけで分ける（所属の中の「、」では分けない）。"""
+    items, current, depth = [], [], 0
+    for ch in text:
+        depth += {"（": 1, "）": -1}.get(ch, 0)
+        if ch == sep and depth <= 0:
+            items.append("".join(current))
+            current = []
+        else:
+            current.append(ch)
+    items.append("".join(current))
+    return [item.strip() for item in items if item.strip()]
+
+
+def split_members(text: str) -> Members:
+    """「名前（所属）、…、ほか」を、名前と番号・所属の並び・終わりの言葉に分ける。"""
+    affiliations: list[str] = []
+    names: list[tuple[str, int | None]] = []
+    rest: list[str] = []
+    for item in _split_outside_brackets(text):
+        match = MEMBER.match(item)
+        if item.startswith(MEMBERS_REST):
+            rest.append(item)
+        elif match:
+            aff = match.group("aff")
+            if aff not in affiliations:
+                affiliations.append(aff)
+            names.append((match.group("name"), affiliations.index(aff) + 1))
+        else:
+            names.append((item, None))
+    return Members(tuple(names), tuple(affiliations), "、".join(rest))
 
 
 @dataclass(frozen=True)

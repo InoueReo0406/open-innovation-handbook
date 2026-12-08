@@ -4,6 +4,22 @@
 @page {
   size: 162mm 210mm;
   margin: 12mm 12mm 13mm;
+
+  /* ページ番号：下の余白の中央に小さく（余白の欄なので本文の場所は減らない） */
+  @bottom-center {
+    content: counter(page);
+    font-family: "Avenir Next", "Hiragino Sans", sans-serif;
+    font-size: 7pt;
+    font-weight: 600;
+    color: #555555;
+  }
+}
+
+/* 表紙には番号を出さない（数えはするので、章の頭が 2 になる） */
+@page :first {
+  @bottom-center {
+    content: none;
+  }
 }
 
 :root {
@@ -60,6 +76,22 @@ section:first-child {
   margin: 2mm 0 1mm;
 }
 
+/* 1 つの段落に画像を並べて書いたとき（章の頭の写真と図）：同じ高さで横に並べる */
+.part p:has(> img + img) {
+  display: flex;
+  gap: 3mm;
+  align-items: center;
+  height: 50mm;
+  margin: 2mm 0 2mm;
+}
+
+.part p:has(> img + img) img {
+  width: auto;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+}
+
 .part em {
   font-style: normal;
   font-size: 7.5pt;
@@ -85,6 +117,20 @@ section:first-child {
 
 .part a {
   color: var(--ink);
+}
+
+/* 章の頭の参考（テーマページの参考と同じ線・字下げ・大きさ） */
+.part p:has(+ ol) {
+  margin: 3mm 0 0.5mm;
+  padding-top: 1mm;
+  border-top: 0.25mm solid var(--ink);
+  font-size: 6.3pt;
+}
+
+.part ol {
+  padding-left: 4mm;
+  font-size: 6.3pt;
+  line-height: 1.5;
 }
 
 .part hr {
@@ -251,4 +297,31 @@ section:first-child {
 
 .theme .records a {
   color: var(--ink);
+}
+
+/* メンバー：論文の形。名前に所属の番号を上付きで付け、所属は次の行にまとめる */
+.theme .records .m {
+  white-space: nowrap; /* 名前と番号の間で行を変えない */
+}
+
+.theme .records .names {
+  text-wrap: balance; /* 2 行になるときは、終わりの 1〜2 人だけが次の行に残らないよう行の長さをそろえる */
+}
+
+.theme .records sup {
+  position: relative;
+  top: -0.45em;
+  margin-left: 0.1em;
+  font-size: 0.72em;
+  line-height: 0; /* 上付きで行の間が広がらないように */
+  vertical-align: baseline;
+}
+
+.theme .records .affils {
+  margin-top: 0.3mm;
+  color: var(--ink-soft);
+}
+
+.theme .records .affils sup {
+  margin: 0 0.1em 0 0;
 }

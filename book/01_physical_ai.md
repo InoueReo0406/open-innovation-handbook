@@ -1,18 +1,24 @@
 # Physical AI
 
-![](images/cover_g1_door_1111.jpg)
+![](images/cover_g1_door_1111.jpg) ![](images/nexus_flywheel.svg)
 
-*扉の前で、レバーへ右腕を伸ばす G1（11 月 11 日）*
+![](images/nexus_four.svg)
 
-Physical AI は、AI が実世界で体を持ち、見て、考えて、動くための技術です。この章では、ハッカソンで取り組んだ「ヒューマノイドによる夜間警備」をまとめます。課題は、夜のビル警備を少ない人手で続けることです。私たちは人型ロボット Unitree G1 に、地図を作って巡回する（STEP 1）、警備を行う（STEP 2）、腕を使って扉やエレベーターを越える（STEP 3）の 3 段を割り当て、仮想空間と本物の両方で一つずつ試しました。
+*図は Physical AI Nexus Japan のサイト（03 FLYWHEEL・04 WHAT IS NEXUS）の図をもとに作成*
 
-Physical AI is technology that lets AI act in the real world through a body: seeing, thinking, and moving. This chapter covers our hackathon project, "night security by a humanoid." The challenge was keeping buildings guarded at night with fewer people. We gave the humanoid robot Unitree G1 three steps: building a map and patrolling (Step 1), carrying out security checks (Step 2), and using its arms to get through doors and elevators (Step 3). We tried each step in simulation and on the real robot.
+<!-- 出典（印刷しない）：和文は https://painexusjapan.com/ の冒頭の文をそのまま写した（2026-12-08）。英文はその訳（サイトの英語版の文ではない） -->
 
-| STEP | 中身 | テーマ |
-|---|---|---|
-| 1 | 地図を作り、巡回の道順を決める | [Night Patrol](#night-patrol) |
-| 2 | 警備を行う（見回り・映像と現在地の監視） | [Night Patrol](#night-patrol) |
-| 3 | 腕を使って扉やエレベーターを越える | [Door Opening](#door-opening) |
+**日本のフィジカルAIを前へ進める、共創の結節点。**
+
+AIは、画面の中から現実世界へ。そしてロボティクスの競争は、「良い機械をつくる競争」から、AI × データ × ロボットを現場で回し続ける競争へ。現場に入れる。データが生まれる。AIが学ぶ。実装が進化する。そして、次の現場へ。Physical AI Nexus Japanは、技術・現場・人・資本・計算基盤をつなぎ、この循環を日本から生み出していく実践のNexusです。
+
+**A nexus of co-creation that moves Japan's Physical AI forward.**
+
+AI is moving out of the screen and into the real world. In robotics, the race is shifting from building better machines to keeping AI, data, and robots running together in the field. Put robots on site. Data is created. AI learns. The deployment evolves. Then on to the next site. Physical AI Nexus Japan is a hands-on nexus that links technology, sites, people, capital, and computing infrastructure to start this cycle from Japan.
+
+**参考 / References**
+
+1. [Physical AI Nexus Japan（https://painexusjapan.com/）](https://painexusjapan.com/)
 
 ---
 
