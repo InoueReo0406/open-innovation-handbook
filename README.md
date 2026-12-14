@@ -40,7 +40,7 @@
 - **main の最新**：https://github.com/InoueReo0406/open-innovation-handbook/releases/download/latest/book.pdf （main が変わるたびに作り直す）
 - **PR の中身**：PR の「Checks」→ book-pdf → 実行のページの Artifacts「book-pdf」（GitHub へのログインが要る・90 日で消える）
 - 確かめ台本で ✗ が 1 件でもあると PDF は作られない。✗ を直してから PR を出し直す
-- GitHub 上の PDF は Noto Sans CJK で組む（Mac で作るとヒラギノ）。字の幅が少し違うので、ページに収まるかは GitHub の PDF で見る
+- GitHub 上の PDF は和文を Noto Sans CJK、欧文を Liberation Sans で組む（Mac で作るとヒラギノと Avenir）。字の幅が少し違うので、ページに収まるかは GitHub の PDF で見る
 - 手元の Linux で作るときは、Chrome の場所を環境変数 `CHROME_PATH` で渡せる
 
 ## 確かめ方
