@@ -32,7 +32,16 @@
 | `template/to_pdf.py`・`template/pdf.css` | 下見用の PDF を作る台本と見た目（テーマページは NaviCam に近い 2 段組みで 1 ページ） |
 | `template/nexus_figures.py` | 章「Physical AI」の頭の図 2 つ（Physical AI Nexus Japan のサイトの 03 循環・04 つなぐ 4 者を、本の見た目で描き直したもの）を `book/images/nexus_*.svg` に書く。図の言葉を直すときはここを直して走らせる |
 | `template/test_handbook.py` | テスト |
-| `out/book.pdf`・`out/book.html` | 下見用の PDF（出力。消してよい） |
+| `out/book.pdf`・`out/book.html` | 下見用の PDF（出力。git には入れない） |
+| `.github/workflows/pdf.yml` | GitHub Actions：PR と main で確かめ・テスト・PDF 作りを走らせる |
+
+## 下見用の PDF（GitHub Actions）
+
+- **main の最新**：https://github.com/InoueReo0406/open-innovation-handbook/releases/download/latest/book.pdf （main が変わるたびに作り直す）
+- **PR の中身**：PR の「Checks」→ book-pdf → 実行のページの Artifacts「book-pdf」（GitHub へのログインが要る・90 日で消える）
+- 確かめ台本で ✗ が 1 件でもあると PDF は作られない。✗ を直してから PR を出し直す
+- GitHub 上の PDF は和文を Noto Sans CJK、欧文を Liberation Sans で組む（Mac で作るとヒラギノと Avenir）。字の幅が少し違うので、ページに収まるかは GitHub の PDF で見る
+- 手元の Linux で作るときは、Chrome の場所を環境変数 `CHROME_PATH` で渡せる
 
 ## 確かめ方
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 import logging
+import os
 import re
 import shutil
 import subprocess
@@ -26,7 +27,8 @@ from schema import BODY_KEYS
 HERE = Path(__file__).resolve().parent
 BOOK = HERE.parent / "book"
 OUT = HERE.parent / "out"
-CHROME = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+LINUX_CHROMES = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
 CHROME_WAIT_MS = 6000
 CHROME_TIMEOUT_S = 120
 
@@ -132,13 +134,26 @@ def render_book(book_dir: Path) -> tuple[str, int]:
     return page, sum(n for _, n in rendered)
 
 
+def find_chrome() -> Path:
+    """Chrome の場所。環境変数 CHROME_PATH → Mac の決まった場所 → PATH の上（Linux・GitHub Actions）の順に探す。"""
+    if os.environ.get("CHROME_PATH"):
+        return Path(os.environ["CHROME_PATH"])
+    if Path(MAC_CHROME).exists():
+        return Path(MAC_CHROME)
+    for name in LINUX_CHROMES:
+        if found := shutil.which(name):
+            return Path(found)
+    raise FileNotFoundError("Chrome が見つかりません（CHROME_PATH で場所を渡せます）")
+
+
 def write_pdf(html_path: Path, pdf_path: Path) -> None:
-    if not CHROME.exists():
-        raise FileNotFoundError(f"Chrome が見つかりません: {CHROME}")
+    chrome = find_chrome()
+    if not chrome.exists():
+        raise FileNotFoundError(f"Chrome が見つかりません: {chrome}")
     pdf_path.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as profile:
         cmd = [
-            str(CHROME), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
+            str(chrome), "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
             f"--virtual-time-budget={CHROME_WAIT_MS}", "--no-pdf-header-footer",
             f"--print-to-pdf={pdf_path}", html_path.as_uri(),
         ]
