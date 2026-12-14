@@ -1,7 +1,7 @@
 # 本の確かめと下見用 PDF。
 # - PR：確かめ台本（✗ があれば止める）とテストを走らせ、PDF を成果物（Artifacts）に置く
-# - main：同じことをして、PDF をリリース「latest」に置き直す（いつも同じ URL で落とせる）
-#   https://github.com/InoueReo0406/open-innovation-handbook/releases/download/latest/book.pdf
+# - main：同じことをして、PDF を pdf/book.pdf として main にコミットする（GitHub の画面でそのまま読める）
+#   Actions のコミットは次の Actions を起こさないので、繰り返し走ることはない
 name: book-pdf
 
 on:
@@ -48,28 +48,28 @@ jobs:
           path: out/book.pdf
           if-no-files-found: error
 
-  release:
+  publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           name: book-pdf
+          path: pdf
 
-      - name: リリース「latest」に PDF を置き直す
+      - name: pdf/book.pdf を main にコミットする
         run: |
-          short="${GITHUB_SHA::7}"
-          notes="main の ${short} から GitHub Actions が作った下見用の PDF（$(date -u +%Y-%m-%dT%H:%MZ)）"
-          if gh release view latest >/dev/null 2>&1; then
-            gh api -X PATCH "repos/${GH_REPO}/git/refs/tags/latest" -f sha="${GITHUB_SHA}" -F force=true >/dev/null
-            gh release upload latest book.pdf --clobber
-            gh release edit latest --notes "${notes}"
-          else
-            gh release create latest book.pdf --target "${GITHUB_SHA}" --title "下見用 PDF（main の最新）" --notes "${notes}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf/book.pdf
+          if git diff --cached --quiet; then
+            echo "PDF は変わっていない"
+            exit 0
           fi
+          git commit -m "chore: 下見用 PDF を作り直す（${GITHUB_SHA::7} から）"
+          git push origin HEAD:main
