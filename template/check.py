@@ -2,7 +2,7 @@
 
   python3 docs/Handbook/template/check.py
 
-- ファイル名の順（00_common.md → 01_physical_ai.md → …）に読み、記録の通し番号が本全体で続くかを見る
+- ファイル名の順（00_common.md → 01_physical_ai.md → …）に読み、テーマの番号の重なりを見る
 - テーマページ 1 件ずつ、欄・字数・英文の語数・画像の有無・出典を schema.validate で確かめる
 - 終了コード：0＝✗ なし（△ は残っていてよい）、1＝✗ あり
 """
@@ -48,24 +48,18 @@ def check_anchors(path: Path, text: str) -> list[Finding]:
     ]
 
 
-def check_themes(path: Path, text: str, first_record: int, seen: dict) -> tuple[list[Finding], int]:
+def check_themes(path: Path, text: str, seen: dict) -> list[Finding]:
     findings: list[Finding] = []
-    next_record = first_record
     for block in split_themes(text):
         where = f"{path.name}:{block.line_no} {block.id}"
         theme = parse_theme(block)
         report = validate(theme, path.parent)
         findings += [Finding("✗", where, e) for e in report.errors]
         findings += [Finding("△", where, w) for w in report.warnings]
-        numbers = theme.get("_記録の番号") or []
-        expected = list(range(next_record, next_record + len(numbers)))
-        if numbers != expected:
-            findings.append(Finding("✗", where, f"記録の番号は {next_record} から続ける（今 {numbers}）"))
-        next_record += len(numbers)
         if block.id in seen:
             findings.append(Finding("✗", where, f"テーマの番号 {block.id} が {seen[block.id]} と重なっています"))
         seen.setdefault(block.id, where)
-    return findings, next_record
+    return findings
 
 
 def check_book(book_dir: Path) -> tuple[Finding, ...]:
@@ -73,12 +67,11 @@ def check_book(book_dir: Path) -> tuple[Finding, ...]:
     if not files:
         return (Finding("✗", str(book_dir), "Markdown がありません"),)
     findings: list[Finding] = []
-    next_record, seen = 1, {}
+    seen: dict = {}
     for path in files:
         text = path.read_text(encoding="utf-8")
         findings += check_anchors(path, text)
-        found, next_record = check_themes(path, text, next_record, seen)
-        findings += found
+        findings += check_themes(path, text, seen)
     return tuple(findings)
 
 

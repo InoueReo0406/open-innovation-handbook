@@ -20,7 +20,7 @@ from pathlib import Path
 
 import markdown
 
-from parse_md import THEME_MARK, parse_theme, split_themes
+from parse_md import THEME_MARK, parse_theme, split_members, split_themes
 from schema import BODY_KEYS
 
 HERE = Path(__file__).resolve().parent
@@ -58,6 +58,14 @@ def render_figure(fig: dict | None, cls: str) -> str:
     return f'<figure class="{cls}{two}">{imgs}</figure><p class="cap">{alt}</p>'
 
 
+def render_link(text: str) -> str:
+    """「[見える文字](URL)」をリンクに、それ以外はそのまま文字に。"""
+    match = re.fullmatch(r"\[(.+?)\]\((.+?)\)", text.strip())
+    if not match:
+        return esc(text)
+    return f'<a href="{esc(match.group(2))}">{esc(match.group(1))}</a>'
+
+
 def render_video(qr: dict | None) -> str:
     qr = qr or {}
     if qr.get("行き先"):
@@ -74,17 +82,29 @@ def render_side(theme: dict) -> str:
     )
 
 
+def render_members(text: str) -> str:
+    """論文の形：名前に所属の番号を上付きで付け、所属は次の行にまとめる。"""
+    members = split_members(text)
+    names = [
+        f'<span class="m">{esc(name)}{f"<sup>{n}</sup>" if n else ""}</span>' for name, n in members.names
+    ]
+    if members.rest:
+        names.append(f'<span class="m">{esc(members.rest)}</span>')
+    affs = [f'<span class="m"><sup>{i}</sup>{esc(a)}</span>' for i, a in enumerate(members.affiliations, 1)]
+    return f'<div class="members"><p class="names">{"　".join(names)}</p><p class="affils">{"　".join(affs)}</p></div>'
+
+
 def render_theme(theme: dict) -> str:
     ja = "".join(theme["本文"].get(k, "") for k in BODY_KEYS)
     en = " ".join(theme["英文"].get(k, "") for k in BODY_KEYS)
-    numbers = theme.get("_記録の番号") or [1]
-    records = "".join(f"<li>{esc(r)}</li>" for r in theme.get("記録") or [])
+    refs = "".join(f"<li>{render_link(r)}</li>" for r in theme.get("参考") or [])
     return (
         f'<section class="theme"><h2>{esc(theme["名前"])}</h2><p class="subtitle">{esc(theme["副題"])}</p>'
         f'{render_figure(theme.get("主図"), "hero")}{render_video(theme.get("QR"))}'
         f'<div class="cols"><div class="left"><p class="ja">{with_dropcap(ja)}</p>'
         f'<p class="en" lang="en">{with_dropcap(en)}</p></div>{render_side(theme)}</div>'
-        f'<div class="records"><h3>記録 / Records</h3><ol start="{numbers[0]}">{records}</ol></div></section>'
+        f'<div class="records"><h3>メンバー / Members</h3>{render_members(theme.get("メンバー") or "")}'
+        f"<h3>参考 / References</h3><ol>{refs}</ol></div></section>"
     )
 
 
