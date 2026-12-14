@@ -35,7 +35,7 @@ def errors_of(theme: dict) -> tuple[str, ...]:
 def test_chapter_has_three_themes_in_order():
     themes = themes_in()
     assert [t["id"] for t in themes] == ["t001", "t002", "t003"]
-    assert [t["名前"] for t in themes] == ["Night Patrol", "Door Opening", "Proto-kun"]
+    assert [t["名前"] for t in themes] == ["Night Patrol", "Door Opening", "Proto"]
 
 
 def test_parse_reads_every_field_of_the_sample():
@@ -207,7 +207,7 @@ def test_pdf_render_has_one_page_per_part_and_theme():
     from to_pdf import render_book
 
     page, expected = render_book(BOOK)
-    assert expected == 5  # 表紙・章の頭・テーマ 3 件
+    assert expected == 6  # 表紙・目次・章の頭・テーマ 3 件
     assert page.count('<section class="theme">') == 3
     assert page.count("メンバー / Members") == 3
     assert page.count('<p class="affils">') == 2  # 所属は上付きの番号つきで 1 行にまとめる

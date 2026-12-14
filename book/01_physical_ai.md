@@ -144,28 +144,28 @@ As a result, we confirmed the real G1 can press the lever down with its palm and
 ---
 
 <!-- テーマ t003 2026-11 -->
-## Proto-kun
+## Proto
 
 *A Human-Sized Wooden Humanoid Built in One Month*
 
 ![主図](images/proto_chair.jpg)
 ![主図](images/proto_uis.jpg)
 
-*椅子に座るプロトくん（左）と UiS の展示の前（右）。12 月 9 日*
+*椅子に座るプロト（左）と UiS の展示の前（右）。12 月 9 日*
 
 ▶ 動画：未定
 
 人のそばで働くロボットには、怖くない見た目と、すぐに作り直せる体が求められます。
 開発者はソフトウェア一筋で、ハードウェアは初めてでした。重力や摩擦で生まれるずれも未知でした。
-そこで、自分でのこぎりで切れる木を使い、角のない丸い人型「プロトくん」を約 1 か月で作りました。
+そこで、自分でのこぎりで切れる木を使い、角のない丸い人型「プロト」を約 1 か月で作りました。
 小さなコンピューター 1 台から関節のモーターに指示を送り、動かし方は AI に聞きながら学びました。
-12 月 9 日時点で生後 3 日、上半身が動きます。これから UiS で配信しながら、アルミの体と歩行へ育てます。
+12 月 9 日で生後 3 日、上半身が動きます。R-1 の予選にも出ました。今後は UiS で配信し、歩行をめざします。
 
 Robots that work near people need a friendly look and a body that is quick to rebuild.
 The developer had worked only in software and had never built hardware; small errors from gravity and friction were new.
-So he built Proto-kun, a rounded, human-sized humanoid, from wood he could cut with a saw, in about a month.
+So he built Proto, a rounded, human-sized humanoid, from wood he could cut with a saw, in about a month.
 One small computer sends commands to the joint motors, and he learned how to move them by asking AI.
-On December 9 it was three days old and its upper body moved; at UiS it will grow an aluminum body and learn to walk, streamed live.
+On December 9, at three days old, its upper body moved; it also entered an R-1 comedy preliminary, and will learn to walk at UiS.
 
 ![副図](images/proto_inside.jpg)
 
@@ -191,6 +191,7 @@ On December 9 it was three days old and its upper body moved; at UiS it will gro
 - 記録 ← 2026-12-09 高橋さんインタビュー（音声の自動書き起こし）
 - 約 1 か月 ← 設計 2 週間と組み立て 2 週間。同インタビューでの本人の発言
 - 生後 3 日 ← 写真フォルダ名「高橋さん_プロトくん_生後３日目」（12 月 9 日撮影）と施設の担当者の確認
+- R-1 の予選に出た ← 2026-12-14 福島の確認（予選に出場したのみ）
 - 上半身だけ動く ← 同インタビューでの本人の発言
 - UiS で配信しながら成長を見せる・アルミで作り直す・歩行はこれから ← 同インタビューと施設の担当者の確認（今後 UiS で実証実験として続ける）
 - 写真 ← Google ドライブ「高橋さん_プロトくん_生後３日目」の DSC_6243・DSC_6212・DSC_6197。DSC_6212 は奥の人をぼかした
