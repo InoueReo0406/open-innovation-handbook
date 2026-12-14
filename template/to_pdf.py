@@ -120,19 +120,51 @@ def render_file(text: str) -> tuple[str, int]:
     return "".join(parts + themes), len(parts) + len(themes)
 
 
+# 目次の日本語名（テーマの題は英語なので、ここで対にする。無ければ英語のまま）
+TOC_JA = {"Night Patrol": "夜の巡回", "Door Opening": "扉を開ける", "Proto": "プロト"}
+
+
+def render_toc(texts: list[str]) -> str:
+    """参考の研究集録の形の目次：左に 3 桁のページ番号、線で区切り、和文の組のあとに英文の組。右に縦の題。"""
+    areas, themes, page = [], [], 3  # 表紙が 1、目次が 2
+    for text in texts[1:]:
+        first = THEME_MARK.search(text)
+        head = text[: first.start()] if first else text
+        if head.strip():
+            if title := re.search(r"^# (.+)$", head, re.M):
+                areas.append((page, title.group(1)))
+            page += 1 + len(re.findall(r"<hr\s*/?>", render_markdown_part(head)))
+        for block in split_themes(text):
+            themes.append((page, parse_theme(block)["名前"]))
+            page += 1
+
+    def group(label: str, rows: list, names: dict) -> str:
+        items = "".join(f"<li><span>{n:03d}</span><span>{esc(names.get(t, t))}</span></li>" for n, t in rows)
+        return f'<div class="group"><h2>{label}</h2><ul>{items}</ul></div>'
+
+    return (
+        '<section class="part toc"><div class="list">'
+        f'{group("研究領域", areas, {})}{group("研究集", themes, TOC_JA)}'
+        f'<div class="lang" lang="en">{group("Research Area", areas, {})}{group("Research Archive", themes, {})}</div>'
+        '</div><div class="side"><b>OPEN INNOVATION</b><span>Outcomes (tentative title)</span></div></section>'
+    )
+
+
 def render_book(book_dir: Path) -> tuple[str, int]:
     files = sorted(book_dir.glob("*.md"))
     if not files:
         raise FileNotFoundError(f"{book_dir} に Markdown がありません")
-    rendered = [render_file(p.read_text(encoding="utf-8")) for p in files]
-    body = "".join(h for h, _ in rendered)
+    texts = [p.read_text(encoding="utf-8") for p in files]
+    rendered = [render_file(t) for t in texts]
+    cover, *rest = [h for h, _ in rendered]
+    body = cover + render_toc(texts) + "".join(rest)
     css = (HERE / "pdf.css").as_uri()
     page = (
         f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><base href="{book_dir.resolve().as_uri()}/">'
         f'<title>オープンイノベーション施設の成果（仮称）</title><link rel="stylesheet" href="{css}"></head>'
         f"<body>{body}</body></html>"
     )
-    return page, sum(n for _, n in rendered)
+    return page, sum(n for _, n in rendered) + 1  # +1 は目次
 
 
 def find_chrome() -> Path:
