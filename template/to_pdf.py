@@ -93,7 +93,8 @@ def render_members(text: str) -> str:
     if members.rest:
         names.append(f'<span class="m">{esc(members.rest)}</span>')
     affs = [f'<span class="m"><sup>{i}</sup>{esc(a)}</span>' for i, a in enumerate(members.affiliations, 1)]
-    return f'<div class="members"><p class="names">{"　".join(names)}</p><p class="affils">{"　".join(affs)}</p></div>'
+    affils = f'<p class="affils">{"　".join(affs)}</p>' if affs else ""  # 所属が無ければ行ごと出さない
+    return f'<div class="members"><p class="names">{"　".join(names)}</p>{affils}</div>'
 
 
 def render_theme(theme: dict) -> str:

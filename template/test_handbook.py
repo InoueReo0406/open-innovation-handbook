@@ -32,10 +32,10 @@ def errors_of(theme: dict) -> tuple[str, ...]:
 # ---- 読み取り ----
 
 
-def test_chapter_has_two_themes_in_order():
+def test_chapter_has_three_themes_in_order():
     themes = themes_in()
-    assert [t["id"] for t in themes] == ["t001", "t002"]
-    assert [t["名前"] for t in themes] == ["Night Patrol", "Door Opening"]
+    assert [t["id"] for t in themes] == ["t001", "t002", "t003"]
+    assert [t["名前"] for t in themes] == ["Night Patrol", "Door Opening", "Proto-kun"]
 
 
 def test_parse_reads_every_field_of_the_sample():
@@ -207,9 +207,9 @@ def test_pdf_render_has_one_page_per_part_and_theme():
     from to_pdf import render_book
 
     page, expected = render_book(BOOK)
-    assert expected == 4  # 表紙・章の頭・テーマ 2 件
-    assert page.count('<section class="theme">') == 2
-    assert page.count("メンバー / Members") == 2
+    assert expected == 5  # 表紙・章の頭・テーマ 3 件
+    assert page.count('<section class="theme">') == 3
+    assert page.count("メンバー / Members") == 3
     assert page.count('<p class="affils">') == 2  # 所属は上付きの番号つきで 1 行にまとめる
     assert "井上玲於<sup>1</sup>" in page and "<sup>6</sup>株式会社LinkedVerse代表" in page
     assert "井上玲於（富士通）" not in page
