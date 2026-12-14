@@ -8,7 +8,7 @@
   /* ページ番号：下の余白の中央に小さく（余白の欄なので本文の場所は減らない） */
   @bottom-center {
     content: counter(page);
-    font-family: "Avenir Next", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+    font-family: "Avenir Next", "Hiragino Sans", "Liberation Sans", "Noto Sans CJK JP", sans-serif;
     font-size: 7pt;
     font-weight: 600;
     color: #555555;
@@ -27,7 +27,7 @@
   --ink-soft: #555555;
   --rule: #d6d6d6;
   --accent: #e4007f;
-  --font-title: "Avenir Next", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
+  --font-title: "Avenir Next", "Hiragino Sans", "Liberation Sans", "Noto Sans CJK JP", sans-serif; /* Linux では欧文を Liberation Sans、和文を Noto で組む（Noto CJK の欧文は幅が広く 1 ページに収まらない） */
   --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", sans-serif;
 }
 
